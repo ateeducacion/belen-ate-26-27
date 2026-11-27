@@ -46,11 +46,11 @@ h1, h2, h3, p { margin: 0; }
 @keyframes twinkle { to { opacity: .2; } }
 
 /* 1 · Portada: cielo → paisaje → zoom al pesebre → destello */
-.hero { height: 380svh; }
+.hero { height: 500svh; }
 .hero .stage { background: radial-gradient(120% 80% at 50% 100%, #1b3a5c 0%, var(--night) 55%, var(--deep) 100%); }
 .hero-star { position: absolute; left: 50%; top: 11svh; width: min(30vw, 150px); height: auto; filter: drop-shadow(0 0 28px #f2c14ecc);
   opacity: clamp(0, (.42 - var(--p)) / .15, 1);
-  transform: translate(calc(-50% + var(--p) * 60vw), calc(var(--p) * -14svh)) rotate(calc(var(--p) * 220deg)) scale(calc(1 - var(--p))); }
+  transform: translate(calc(-50% + var(--p) * 60vw), calc(var(--p) * -14svh)) rotate(calc(var(--p) * 90deg)) scale(calc(1 - var(--p))); }
 .hero-copy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3svh; padding: 18svh 5vw 0; text-align: center;
   opacity: clamp(0, (.26 - var(--p)) / .14, 1);
   transform: translateY(calc(var(--p) * -70svh)) scale(calc(1 + var(--p) * .8)); }
@@ -61,13 +61,13 @@ h1 span { display: block; margin-bottom: .5em; font: italic 400 clamp(1.5rem, 6v
   left: clamp(100vw - var(--W), 50vw - var(--W) * .755, 0px); /* centra el pesebre sin dejar huecos */
   --rise: clamp(0, (var(--p) - .22) / .3, 1); --zoom: clamp(0, (var(--p) - .64) / .36, 1);
   opacity: var(--rise); transform-origin: 75.5% 69%;
-  transform: translateY(calc((1 - var(--rise)) * 35svh)) scale(calc(1 + var(--zoom) * var(--zoom) * 7)); }
+  transform: translateY(calc((1 - var(--rise)) * 35svh)) scale(calc(1 + var(--zoom) * var(--zoom) * 3)); } /* tope 4×: un zoom mayor marea, y el destello tapa el final */
 .hero-land img { width: 100%; height: 100%; }
 .hero-mid { position: absolute; inset: 9svh 0 auto; padding: 5svh 8vw; text-align: center; background: radial-gradient(closest-side, #060f1dd9, #0000); font: italic 400 clamp(1.7rem, 6.5vw, 3.6rem)/1.15 var(--serif); text-shadow: 0 2px 24px var(--deep), 0 0 4px var(--deep);
   opacity: min(clamp(0, (var(--p) - .44) / .08, 1), clamp(0, (.7 - var(--p)) / .08, 1));
   transform: translateY(calc((.57 - var(--p)) * 30svh)); }
 .hero-mid em { color: var(--gold); }
-.flash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, #fffbe9, var(--cream)); opacity: clamp(0, (var(--p) - .84) / .13, 1); }
+.flash { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, #fffbe9, var(--cream)); opacity: clamp(0, (var(--p) - .8) / .18, 1); }
 .cue { position: absolute; inset: auto 0 5svh; text-align: center; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; opacity: clamp(0, (.04 - var(--p)) / .04, 1); }
 .cue span { display: block; margin-top: 6px; font-size: 1.3rem; animation: bob 1.4s ease-in-out infinite alternate; }
 @keyframes bob { to { transform: translateY(8px); } }
@@ -97,9 +97,9 @@ h1 span { display: block; margin-bottom: .5em; font: italic 400 clamp(1.5rem, 6v
 .ghost { position: absolute; inset: 0; display: grid; place-content: center; font-size: 90vw; font-weight: 900; line-height: 1; letter-spacing: -.08em; color: #fff; opacity: .07;
   transform: translateY(calc((var(--p) - .5) * 45svh)); }
 
-/* Recorrido anclado: 50svh de pausa en la primera figura, 65svh por cada cambio y 50svh en la última,
-   para que ni la primera ni la última pasen de largo. story.js usa los mismos números al enfocar. */
-.reel { height: calc(((var(--n) - 1) * 65 + 200) * 1svh); --w: 78vw; --hold: calc(50 / ((var(--n) - 1) * 65 + 100)); }
+/* Recorrido anclado: 50svh de pausa en la primera figura, --step svh por cada cambio y 50svh en la última,
+   para que ni la primera ni la última pasen de largo. Subir --step = más scroll por figura = más lento. */
+.reel { --step: 80; height: calc(((var(--n) - 1) * var(--step) + 200) * 1svh); --w: 78vw; --hold: calc(50 / ((var(--n) - 1) * var(--step) + 100)); }
 .reel .stage { --run: clamp(0, (var(--p) - var(--hold)) / (1 - 2 * var(--hold)), 1); --pos: calc(var(--run) * (var(--n) - 1)); } /* figura centrada: 0, 1, 2… */
 .reel-head { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 78px 6vw 0; font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 .reel-head::after { content: ""; position: absolute; inset: auto 6vw -10px; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p)); }
@@ -111,7 +111,7 @@ h1 span { display: block; margin-bottom: .5em; font: italic 400 clamp(1.5rem, 6v
 .card::before { content: ""; position: absolute; left: 50%; top: 44%; width: min(var(--w), 70svh); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, var(--accent), #0000); opacity: calc((1 - var(--d2)) * .32); }
 .ghost-name { position: absolute; top: 19svh; left: 50%; white-space: nowrap; font-size: min(calc(var(--w) * .46), 30svh); font-weight: 900; line-height: 1; letter-spacing: -.05em; text-transform: uppercase;
   color: transparent; -webkit-text-stroke: 1.5px var(--accent); opacity: calc((1 - var(--d2)) * .55);
-  transform: translateX(calc(-50% - var(--d) * 70vw)); }
+  transform: translateX(calc(-50% - var(--d) * 30vw)); }
 .card img { position: relative; flex: 0 1 auto; min-height: 0; height: 56svh; width: auto; max-width: 100%; object-fit: contain;
   transform: translateY(calc(var(--d2) * 5svh)) rotate(calc(var(--d) * 5deg)) scale(calc(1 - var(--d2) * .32)); }
 .cap { position: relative; display: grid; gap: .4svh; justify-items: center; opacity: calc(1 - var(--d2) * 2.5); transform: translateY(calc(var(--d2) * 4svh)); }
@@ -188,7 +188,7 @@ dialog .eyebrow { margin-top: 16px; color: var(--clay); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (width: round(1px, 1px)) {
     .reel .stage { --pos: round(var(--run) * (var(--n) - 1), 1); }
-    .track, .card img, .cap, .ghost-name, .card::before { transition: transform .7s cubic-bezier(.22, .8, .2, 1), opacity .7s; }
+    .track, .card img, .cap, .ghost-name, .card::before { transition: transform 1s ease, opacity 1s; }
     .card img { transform: translateY(calc(var(--d2) * 3svh)) scale(calc(1 - var(--d2) * .32)); }
   }
 }
