@@ -16,7 +16,7 @@ Abre http://localhost:8000. También puedes abrir `web/index.html` directamente.
 
 - Web de recorrido visual (scrollytelling) para móvil y escritorio: portada con zoom al portal, cinco capítulos con carrusel anclado (`chapters` en `web/content.js`), travelling por el belén completo y búsqueda de láminas por nombre. `web/story.js` monta los capítulos; el movimiento es CSS (`--p` en `styles.css`) con alternativa en JS para navegadores sin scroll-driven animations (se puede forzar con `?js`).
 - La página usa copias WebP ligeras (`web/assets/figuras/web/` y `*.webp`); los PNG originales quedan para ampliar y descargar. Al cambiar una figura, regenera su copia: `cwebp -q 82 -alpha_q 90 -resize 0 960 figura.png -o figuras/web/figura.webp`.
-- Las 17 fichas del reparto, preparadas para ampliar su ilustración y descargar su lámina.
+- Las 16 fichas del reparto, preparadas para ampliar su ilustración y descargar su lámina.
 - Acceso al belén completo y al PDF resumen de dos páginas cuando se incorporen.
 - Las instrucciones de trabajo, los prompts y los documentos de relevo son locales: no se publican en el repositorio.
 
@@ -34,9 +34,9 @@ image: 'assets/ivonne.png',
 sheet: 'assets/ivonne-a4.pdf',
 ```
 
-Las rutas son relativas a `web/`. Sustituye los valores `null` cuando los archivos existan; los controles se activan al recargar. Mantén los identificadores de las 17 personas y reutiliza la misma ilustración en la lámina, la escena y el vídeo para conservar el parecido.
+Las rutas son relativas a `web/`. Sustituye los valores `null` cuando los archivos existan; los controles se activan al recargar. Mantén los identificadores de las 16 personas y reutiliza la misma ilustración en la lámina, la escena y el vídeo para conservar el parecido.
 
-Entregables acordados: 17 láminas A4 verticales, PDF conjunto de exactamente dos páginas, belén panorámico 16:9 y figuras PNG transparentes con fondo separado para montar un vídeo 16:9. Guarda los originales de producción en `output/` y copia al sitio solo los resultados necesarios.
+Entregables acordados: 16 láminas A4 verticales, PDF conjunto de exactamente dos páginas, belén panorámico 16:9 y figuras PNG transparentes con fondo separado para montar un vídeo 16:9. Guarda los originales de producción en `output/` y copia al sitio solo los resultados necesarios.
 
 ## ¿Se puede hacer en 3D?
 
